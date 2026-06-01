@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: book-recs
+
+
+  # Vector Store - auto-configured via Docker Compose
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+
+    # Anthropic (Claude) - for Bookmory
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: claude-haiku-4-5
+          max-tokens: 1024
+
+    # Azure OpenAI - for AI-103 exercises (add later)
+    openai:
+      # Azure OpenAI configuration
+      api-key: ${AZURE_OPENAI_API_KEY}
+      base-url: ${AZURE_OPENAI_ENDPOINT}
+      embedding:
+        options:
+          model: text-embedding-3-small
+  logging:
+    level:
+      org.springframework.ai: DEBUG
+      com.azure: DEBUG
