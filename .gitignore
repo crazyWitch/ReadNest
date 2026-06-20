@@ -41,3 +41,4 @@ build/
 
 # Spring Boot
 application-local.yml
+.vscode/launch.json
